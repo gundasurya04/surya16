@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Records</title>
+  <style>
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 8px;
+      width: 250px;
+      background: #f9f9f9;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      margin: 20px;
+      padding: 10px;
+      width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" id="search" class="search-box" placeholder="Search by name...">
+  <div id="studentContainer" class="container"></div>
+
+  <script>
+    // Array of student objects
+    const students = [
+      { name: "Alice", marks: 85, class: "10A", address: "New York" },
+      { name: "Bob", marks: 72, class: "10B", address: "London" },
+      { name: "Charlie", marks: 90, class: "10A", address: "Sydney" },
+      { name: "David", marks: 65, class: "10C", address: "Delhi" }
+    ];
+
+    // Function to render student cards
+    function renderStudents(list) {
+      const container = document.getElementById("studentContainer");
+      container.innerHTML = ""; // clear previous
+      list.map(student => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${student.name}</h3>
+          <p>Marks: ${student.marks}</p>
+          <p>Class: ${student.class}</p>
+          <p>Address: ${student.address}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Initial render
+    renderStudents(students);
+
+    // Search filter
+    document.getElementById("search").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      const filtered = students.filter(student =>
+        student.name.toLowerCase().includes(query)
+      );
+      renderStudents(filtered);
+    });
+  </script>
+</body>
+</html>
